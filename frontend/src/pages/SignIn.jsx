@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth';
+import { CoverArt } from '../book3d/CoverArt';
 import { ErrorNote } from '../components/Dialog';
 
 // One sign-in page for everyone. Admins and users sign in the same way; what
@@ -30,11 +31,8 @@ export default function SignIn() {
   return (
     <div className="signin">
       <div className="signin-cover" aria-hidden="true">
-        <div className="cover-plate">
-          <span className="plate-title">Booklet View</span>
-          <span className="plate-rule" />
-          <span className="plate-sub">Your tables, kept as a book</span>
-        </div>
+        <CoverArt style="leather" color="green" title="Booklet View" subtitle="Your tables, as a book" width={640} />
+        <CoverArt style="account" color="red" title="Booklet View" subtitle="Your tables, as a book" width={640} />
       </div>
       <form className="signin-form stack" onSubmit={submit}>
         <h1>Sign in</h1>

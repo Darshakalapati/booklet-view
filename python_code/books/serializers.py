@@ -48,7 +48,7 @@ class BookSerializer(serializers.ModelSerializer):
     class Meta:
         model = Book
         fields = [
-            "id", "title", "subtitle", "color", "owner", "owner_username", "table_count",
+            "id", "title", "subtitle", "style", "color", "owner", "owner_username", "table_count",
             "last_written_at", "access", "reader_count", "created_at", "updated_at",
         ]
         read_only_fields = ["id", "created_at", "updated_at"]

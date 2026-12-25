@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
+import { CoverArt } from '../book3d/CoverArt';
 import { Dialog, ErrorNote } from '../components/Dialog';
 import { BookForm } from '../components/BookForm';
 
@@ -38,12 +39,13 @@ export default function Books() {
     <ul className="shelf">
       {list.map((book) => (
         <li key={book.id}>
-          <Link to={`/books/${book.id}`} className="book-cover" data-cloth={book.color}>
-            <span className="cover-plate">
-              <span className="plate-title">{book.title}</span>
-              <span className="plate-rule" />
-              <span className="plate-sub">{book.subtitle || `${book.table_count} ${book.table_count === 1 ? 'table' : 'tables'}`}</span>
-            </span>
+          <Link to={`/books/${book.id}`} className="book-cover" aria-label={book.title}>
+            <CoverArt
+              style={book.style}
+              color={book.color}
+              title={book.title}
+              subtitle={book.subtitle || `${book.table_count} ${book.table_count === 1 ? 'table' : 'tables'}`}
+            />
           </Link>
           <p className="shelf-note">
             {whenWritten(book.last_written_at)}

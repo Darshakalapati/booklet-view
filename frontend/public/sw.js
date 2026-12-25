@@ -3,7 +3,7 @@
 // It keeps a copy of the app shell so the site opens quickly, and always asks
 // the server first for pages and data, falling back to the copy only when the
 // network is unavailable. The API is never cached: tables must be fresh.
-const CACHE = 'booklet-shell-v1';
+const CACHE = 'booklet-shell-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

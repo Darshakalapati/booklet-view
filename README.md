@@ -4,18 +4,23 @@ A website where people keep tables (ledgers, price lists, checklists, task lists
 
 **Live site:** <https://booklet-view.onrender.com> (accounts are created by the admin; on the free plan the first visit after a quiet spell takes about a minute to wake)
 
-| A page being turned on a phone | A page being turned on a laptop |
-|---|---|
-| ![A page curling under a finger on a phone](documents/screenshots/phone-page-turning.png) | ![A page being dragged across an open two-page book](documents/screenshots/laptop-page-turning.png) |
+Each book is one of two kinds, chosen by the person who makes it:
 
-![A ten-column table on a phone, split over three pages with the first column repeated](documents/screenshots/phone-book-pages.jpg)
+| Account book | Leather ledger |
+|---|---|
+| ![A page of the red cloth account book turning on an iPad](documents/screenshots/red-account-book-ipad-turning.png) | ![A page of the green leather ledger turning on an iPad](documents/screenshots/leather-ledger-ipad-turning.png) |
+
+| Closed on a phone | A page turning | Night mode | Choosing a book |
+|---|---|---|---|
+| ![The red account book, closed](documents/screenshots/red-account-book-phone-closed.png) | ![A ledger page turning on a phone](documents/screenshots/leather-ledger-phone-turning.png) | ![A checklist in night mode](documents/screenshots/leather-ledger-phone-night.png) | ![The new book form with both covers](documents/screenshots/choose-a-book-phone.png) |
 
 - An **admin** creates the user accounts and can see and manage every book.
 - Each **user** has their own private books. In a book they can add, rename, reorder and delete tables, columns and rows.
 - Data is typed in or uploaded from an **Excel or CSV** file.
 - A table that is too wide for one page continues on the next page, and the **first column is repeated** so the reader always knows which row they are on.
-- Pages **turn like paper**: drag a page and it curls under the finger; swipe, tap an edge, or use the arrow keys.
-- Each book has a **cover cloth and a label**, reopens **where you left off** with a ribbon at the page, and can be read in **night mode**.
+- The book is a **3D object**: sheets bend as they turn and follow the finger, the page block gets thinner on one side and thicker on the other, and index tabs lead to each table. Swipe, tap an edge, or use the arrow keys.
+- **Two kinds of book**, each in six colours: a stitched cloth **account book** with handwriting-style entries, and a **leather ledger** with gold tooling. The choice can be changed at any time.
+- Each book reopens **where you left off** with a ribbon at the page, and can be read in **night mode**.
 - **Search** the book, jump to **today's** row, and see **cash-book totals** (brought forward, carried forward, total) under number columns.
 - **Add a row or tick a box from inside the book.** Start tables from **templates** (ledger, price list, checklist and more), or read one **from a photo** of a paper page.
 - **Share** a book read-only with another user, **print** it two pages to a sheet (or save as PDF), and **install** it on a phone's home screen.
@@ -32,7 +37,7 @@ A website where people keep tables (ledgers, price lists, checklists, task lists
 | — | Live on the internet on a free plan (Render + Neon) | **Done** |
 | 5 | Daily-use improvements: shelf, resume, search, today, totals, add from the book, templates, sharing, print, install, night mode | **Done** |
 | 7 | Read a table from a photo of a paper page (first version) | **Done** |
-| — | Layout polish for laptop, desktop, iPad and phone | Next |
+| 8 | Two kinds of 3D book: account book and leather ledger | **Done** |
 | 6 | Upload tables from Word and PDF | Planned |
 
 ## Folders
@@ -57,6 +62,7 @@ Booklet view/
     └── src/
         ├── pages/       SignIn, Books, Book, Reader, Trash, Users
         ├── components/  TableEditor, Dialog, Shell
+        ├── book3d/      the book itself: looks, page drawing, 3D engine
         └── styles.css
 ```
 
@@ -157,7 +163,8 @@ python manage.py test
 | `08-Page-Turning.docx` | Phase 4: the page-turning animation |
 | `09-Complete-Record.docx` | The whole conversation in order: requests, decisions, problems solved, and going live |
 | `10-Daily-Use-Improvements.docx` | The fourteen improvements of 15 November: what each does, how it was built, what was tested |
+| `11-Two-Premium-Books.docx` | The account book and the leather ledger: how they were chosen, built and tested |
 
 ## Built with
 
-Python, Django, Django REST Framework and openpyxl for the backend. React and Vite for the screens, with [StPageFlip](https://github.com/Nodlik/StPageFlip) for the page turn and [Tesseract.js](https://tesseract.projectnaptha.com/) for reading photos in the browser. SQLite for development and PostgreSQL for production. Gunicorn, WhiteNoise and Docker on the server.
+Python, Django, Django REST Framework and openpyxl for the backend. React and Vite for the screens, with [three.js](https://threejs.org) for the 3D book and [Tesseract.js](https://tesseract.projectnaptha.com/) for reading photos in the browser. SQLite for development and PostgreSQL for production. Gunicorn, WhiteNoise and Docker on the server.

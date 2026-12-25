@@ -2,6 +2,34 @@
 
 Every change to the project, newest first. Each entry names the document that records the discussion behind it.
 
+## 2026-12-24 — Two premium books
+
+Notes: `documents/11-Two-Premium-Books.docx`
+
+### Added (Python)
+
+- `books/models.py`: Book gains `style` (`account` or `leather`) and the colour `red`. Migration `0003_book_style`. Books made before this are leather ledgers and keep their colour.
+- `books/serializers.py`, `books/views.py`: `style` in the book and booklet answers.
+- `books/tests/test_book_style.py`: 5 new tests (81 in total).
+
+### Added (screens)
+
+- `frontend/src/book3d/`: the book as a 3D object. `looks.js` (the two books and their colours), `draw.js` (pages, covers, tabs), `layout.js` (page size, page order), `engine.js` (sheets that bend, lighting, dragging), `sound.js` (paper sound), `flat.js` (a flat book for browsers without 3D graphics), `CoverArt.jsx` (covers on the shelf).
+- New book and Book settings: choose the kind of book and its colour, with the title already on both covers.
+- Reader: index tabs for each table; tap an empty line to write; Undo after writing; optional page sound; the book opens itself at the place it was left.
+- A table too wide for one page starts on a left-hand page when two pages show, so its first two parts are seen together.
+- The first date column of a new entry is filled in with today's date.
+
+### Changed
+
+- The `page-flip` library is replaced by `three`. It loads only when a book is opened.
+- Shelf and sign-in page show the new covers.
+
+### Checked
+
+- 81 backend tests pass on SQLite; 53 browser checks pass in Chromium at phone, iPad and laptop sizes, and touch swipes were tried on the development and production builds.
+- Not checked: a real iPhone, iPad or Android phone, and Safari.
+
 ## 2026-11-15 — Daily-use improvements
 
 Notes: `documents/10-Daily-Use-Improvements.docx`
@@ -13,7 +41,7 @@ Notes: `documents/10-Daily-Use-Improvements.docx`
 - `books/views.py`: readers of a shared book may use the reading addresses only; new `GET/POST/DELETE /books/{id}/shares/`; the booklet answer carries `can_edit`, `color`, `subtitle` and every table's columns.
 - `books/serializers.py`: `access`, `reader_count`, `last_written_at`; `ShareSerializer`.
 - `booklet_site/settings.py`: correct file types for `.webmanifest`, `.wasm` and `.gz`.
-- 8 new tests (79 in total).
+- 5 new tests (76 in total). *Corrected on 2026-12-24: this entry first said 8 and 79.*
 
 ### Added (screens)
 
@@ -25,7 +53,7 @@ Notes: `documents/10-Daily-Use-Improvements.docx`
 
 ### Checked
 
-- 79 backend tests pass; 25 browser checks pass at phone, tablet and laptop sizes on the development and production builds; a generated table photo was read with all cells correct.
+- 76 backend tests pass; 25 browser checks pass at phone, tablet and laptop sizes on the development and production builds; a generated table photo was read with all cells correct.
 - Not checked: a real paper photo, Safari, a real phone, installing, a real printer.
 
 ## 2026-10-04 — Live

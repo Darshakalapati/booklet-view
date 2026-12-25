@@ -18,7 +18,7 @@ function Sheet({ page }) {
   if (!page) return <div className="print-page is-empty" />;
   if (page.type === 'cover') {
     return (
-      <div className="print-page print-cover" data-cloth={page.color}>
+      <div className="print-page print-cover" data-cloth={page.color} data-style={page.style}>
         <div className="cover-plate">
           <span className="plate-title">{page.title}</span>
           <span className="plate-rule" />
@@ -114,7 +114,7 @@ export default function Print() {
   if (error) return <p className="loading">{error}</p>;
   if (!book) return <p className="loading">Preparing the pages…</p>;
 
-  const pages = book.pages.map((page) => (page.type === 'cover' ? { ...page, color: book.color, subtitle: book.subtitle } : page));
+  const pages = book.pages.map((page) => (page.type === 'cover' ? { ...page, color: book.color, style: book.style, subtitle: book.subtitle } : page));
   // The cover sits alone on the first sheet; the rest go two to a sheet, left and right.
   const sheets = [[null, pages[0]]];
   for (let index = 1; index < pages.length; index += 2) sheets.push([pages[index], pages[index + 1] ?? null]);

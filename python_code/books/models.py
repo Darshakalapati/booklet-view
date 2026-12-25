@@ -69,7 +69,12 @@ def next_position(queryset):
 
 
 class Book(SoftDeleteModel):
+    class Style(models.TextChoices):
+        ACCOUNT = "account", "Account book"  # stitched cloth, thick paper, handwriting
+        LEATHER = "leather", "Leather ledger"  # leather, gold tooling, ruled paper
+
     class Cloth(models.TextChoices):
+        RED = "red", "Red"
         NAVY = "navy", "Navy"
         GREEN = "green", "Green"
         MAROON = "maroon", "Maroon"
@@ -79,7 +84,8 @@ class Book(SoftDeleteModel):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="books")
     title = models.CharField(max_length=200)
     subtitle = models.CharField(max_length=60, blank=True)  # a short label under the title
-    color = models.CharField(max_length=10, choices=Cloth.choices, default=Cloth.NAVY)  # the cover cloth
+    style = models.CharField(max_length=10, choices=Style.choices, default=Style.LEATHER)  # which kind of book it is
+    color = models.CharField(max_length=10, choices=Cloth.choices, default=Cloth.NAVY)  # the colour of the cover
     # People who may open and read this book, but not change it.
     readers = models.ManyToManyField(settings.AUTH_USER_MODEL, through="BookShare", related_name="shared_books", blank=True)
 

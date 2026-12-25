@@ -171,6 +171,7 @@ class BookViewSet(OwnedViewSet):
             "book_id": book.pk,
             "title": book.title,
             "subtitle": book.subtitle,
+            "style": book.style,
             "color": book.color,
             "can_edit": book.can_be_changed_by(request.user),
             "page_count": len(pages),
